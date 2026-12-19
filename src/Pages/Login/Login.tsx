@@ -8,6 +8,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "@heroui/react";
 import axios from "axios";
 import { RotatingLines } from "react-loader-spinner";
+import { signin } from "../../api/auth";
+import { setToken } from "../../api/token";
 
 // Rules for the form: both fields are required
 const loginSchema = z.object({
@@ -51,17 +53,21 @@ function Login() {
     const payload = identifier.includes("@") ? { email: identifier, password } : { username: identifier, password };
 
     try {
-      const { data } = await axios.post("https://route-posts.routemisr.com/users/signin", payload);
+      const { data } = await signin(payload);
 
       // Save the token so we can use it in later requests
-      localStorage.setItem("token", data?.data?.token ?? data?.token);
+      const token = data?.data?.token;
+      if (!token) {
+        toast.danger("Login failed");
+        return;
+      }
+      setToken(token);
 
       // Show the API's message, or a default one if it doesn't send any
       toast.success(data?.message ?? "Logged in successfully");
 
-      
       // Wait 1 second, then go to the home page
-      setTimeout(() => navigate("/home", { replace: true }), 2000);
+      setTimeout(() => navigate("/home", { replace: true }), 1000);
     } catch (error) {
       // Show the API's error message, or a default one
       toast.danger(
