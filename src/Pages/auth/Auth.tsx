@@ -1,5 +1,5 @@
 /** @format */
-
+import { useState } from "react";
 import { Tabs } from "@heroui/react";
 import Login from "../Login/Login";
 import SignUp from "../SignUp/SignUp";
@@ -20,10 +20,12 @@ const listClassName = [
 ].join(" ");
 
 function Auth() {
+  // Which tab is open: "login" or "register"
+  const [tab, setTab] = useState("login");
+
   return (
     <div className='min-h-screen bg-slate-100 p-6 flex items-center'>
       <div className='mx-auto w-full max-w-6xl grid grid-cols-1 lg:grid-cols-2 items-center gap-15'>
-        
         {/* left side text */}
         <div>
           <h1 className='text-4xl font-bold tracking-widest text-[#70263F] p-2'>{BRAND.name}</h1>
@@ -66,7 +68,7 @@ function Auth() {
         {/* form side */}
         <div>
           <div className='bg-white text-slate-700 p-6 rounded-2xl shadow-lg'>
-            <Tabs className='w-full' defaultSelectedKey='login'>
+            <Tabs className='w-full' selectedKey={tab} onSelectionChange={(key) => setTab(String(key))}>
               <Tabs.ListContainer className='rounded-none bg-transparent'>
                 <Tabs.List aria-label='Auth tabs' className={listClassName}>
                   <Tabs.Tab id='login'>
@@ -89,7 +91,7 @@ function Auth() {
               <Tabs.Panel className='pt-3 text-sm text-muted' id='register'>
                 <h2 className='font-bold'>Create a new account</h2>
                 <p>It is quick and easy.</p>
-                <SignUp />
+                <SignUp onSuccess={() => setTab("login")} />
               </Tabs.Panel>
             </Tabs>
           </div>

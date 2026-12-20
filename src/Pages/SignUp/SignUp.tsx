@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "@heroui/react";
 import axios from "axios";
 import { RotatingLines } from "react-loader-spinner";
-import { useNavigate } from "react-router-dom";
+import { signup } from "../../api/auth";
 
 const signUpSchema = z
   .object({
@@ -34,8 +34,7 @@ type SignUpFormValues = z.infer<typeof signUpSchema>;
 const fieldClassName =
   "flex items-center gap-3 rounded-xl border bg-slate-50 p-4 focus-within:border-[#70263F] focus-within:bg-white";
 
-function SignUp() {
-   const navigate = useNavigate(); 
+function SignUp({ onSuccess }: { onSuccess: () => void }) {
   const {
     register,
     handleSubmit,
@@ -45,35 +44,23 @@ function SignUp() {
     mode: "onSubmit",
   });
 
-  const onInvalid: SubmitErrorHandler<SignUpFormValues> = (formErrors) => {
-    console.log("Validation errors:", formErrors);
+  const onInvalid: SubmitErrorHandler<SignUpFormValues> = () => {
     toast.danger("Please fix the errors in the form");
   };
 
   const myHandleSubmit: SubmitHandler<SignUpFormValues> = async (values) => {
-    console.log("Submit called", values);
-
+    // Send the username only if the user typed one
     const { username, ...rest } = values;
     const payload = username?.trim() ? { ...rest, username: username.trim() } : rest;
 
     try {
-      const { data } = await axios.post("https://route-posts.routemisr.com/users/signup", payload);
-
-      console.log("Signup response:", data);
-      toast.success(`Welcome ${values.name} ,Your account was created`);
-
-      // replace: true so the back button doesn't return to the login page
-      setTimeout(() => navigate("/login", { replace: true }), 2000);
+      await signup(payload);
+      toast.success(`Welcome ${values.name}, your account was created`);
+      onSuccess(); // switch to the Login tab
     } catch (error) {
-
-      if (axios.isAxiosError(error)) {
-        console.log("Signup error:", error.response?.status, error.response?.data);
-        toast.danger(error.response?.data?.message ?? "Something went wrong");
-
-      } else {
-        console.log(error);
-        toast.danger("Something went wrong");
-      }
+      toast.danger(
+        axios.isAxiosError(error) ? (error.response?.data?.message ?? "Something went wrong") : "Something went wrong",
+      );
     }
   };
 
