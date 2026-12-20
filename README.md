@@ -1,75 +1,66 @@
-# React + TypeScript + Vite
+# Route Posts
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A social media web app built with React, TypeScript and Vite, using the Route Academy Posts API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Sign up and log in with form validation (react-hook-form + zod)
+- Protected routes for logged-in users and guest-only routes
+- Token handling with an Axios instance (auto-attached token, auto-logout on expired session)
+- Home feed with post cards and "Load more" pagination
+- Responsive navbar and layout
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19, TypeScript, Vite
+- Tailwind CSS 4 and HeroUI
+- React Router
+- Axios
+- react-hook-form and zod
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Install the dependencies:
+   ```bash
+   npm install
+   ```
+2. Copy `.env.example` to `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   On Windows (cmd): `copy .env.example .env`
+3. Start the dev server:
+   ```bash
+   npm run dev
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Scripts
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Command           | What it does                  |
+| ----------------- | ----------------------------- |
+| `npm run dev`     | Start the dev server          |
+| `npm run build`   | Type-check and build for prod |
+| `npm run lint`    | Run ESLint                    |
+| `npm run preview` | Preview the production build  |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
 
 ```
+src/
+  api/          Axios instance, token helpers and API calls
+  Components/   Shared components (route guards)
+  Config/       App constants (brand name)
+  Layout/       Navbar, footer and the main layout
+  Pages/        Auth, Home, Profile, Notification
+  types/        TypeScript types for API data
+```
+
+## Roadmap
+
+- [x] Authentication
+- [x] Home feed
+- [ ] Create, edit and delete posts
+- [ ] Likes, comments and replies
+- [ ] Profile page
+- [ ] Notifications
+- [ ] Live demo link and screenshots

@@ -7,3 +7,5 @@ export const getPosts = async (page = 1, limit = 10) => {
   const { data } = await api.get<PostsResponse>("/posts", { params: { page, limit } });
   return data;
 };
+
+export const createPost = (formData: FormData) => api.post("/posts", formData);

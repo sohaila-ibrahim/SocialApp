@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import RightSidebar from "./Components/RightSidebar.tsx";
 import PostCard from "./Components/postCard.tsx";
+import CreatePost from "./Components/CreatePost.tsx";
 import { getPosts } from "../../api/posts";
 import type { Post } from "../../types/post";
 
@@ -47,11 +48,17 @@ function Home() {
     setReloadKey((k) => k + 1);
   };
 
+  // After a new post is created: go back to page 1 and reload the feed
+  const handlePostCreated = () => {
+    setPage(1);
+    setReloadKey((k) => k + 1);
+  };
+
   return (
     <div className='grid grid-cols-1 gap-6 xl:grid-cols-[1fr_320px]'>
       {/* Feed */}
       <section className='min-w-0 space-y-6'>
-        <div className='rounded-2xl bg-white p-4 shadow-sm'>create Post</div>
+        <CreatePost onCreated={handlePostCreated} />
 
         {posts.map((post) => (
           <PostCard key={post._id} post={post} />
