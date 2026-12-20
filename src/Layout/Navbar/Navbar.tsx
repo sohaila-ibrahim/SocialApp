@@ -2,17 +2,18 @@
 import { useState } from "react";
 import { FaHome, FaUser, FaBell, FaSignOutAlt } from "react-icons/fa";
 import { FiMenu, FiX } from "react-icons/fi";
-import { NavLink, useNavigate } from "react-router-dom"; // CHANGED: added useNavigate
-import { clearToken } from "../../api/token"; 
+import { NavLink, useNavigate } from "react-router-dom";
+import { clearToken } from "../../api/token";
+import { BRAND } from "../../Config/brand";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   // Temporary notification count
   const notificationCount = 3;
 
-  // real logout (clear the token, then go to /auth)
+  // Real logout: clear the token, then go to /auth
   const handleLogout = () => {
     clearToken();
     setIsMenuOpen(false);
@@ -25,12 +26,10 @@ const Navbar = () => {
         {/* Logo */}
         <div className='flex items-center gap-2'>
           <div className='flex h-10 w-10 items-center justify-center rounded-xl bg-[#70263F] text-lg font-bold text-white'>
-            S
+            {BRAND.name.charAt(0)}
           </div>
 
-          <span className='text-xl font-bold text-[#70263F]'>
-            Social<span className='text-gray-800'>App</span>
-          </span>
+          <span className='text-xl font-bold text-[#70263F]'>{BRAND.name}</span>
         </div>
 
         {/* Desktop Navigation */}
@@ -67,7 +66,6 @@ const Navbar = () => {
           </NavLink>
 
           {/* Logout */}
-          {/* CHANGED: button instead of NavLink */}
           <button
             onClick={handleLogout}
             className='ml-2 flex items-center gap-2 rounded-xl bg-[#70263F] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#5c1f34]'>
@@ -116,7 +114,7 @@ const Navbar = () => {
               )}
             </NavLink>
 
-            {/*  button instead of NavLink */}
+            {/* Logout */}
             <button
               onClick={handleLogout}
               className='mt-2 flex items-center gap-3 rounded-xl bg-[#70263F] px-4 py-3 text-white'>
