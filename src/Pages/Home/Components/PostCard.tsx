@@ -36,6 +36,16 @@ function PostCard({ post }: { post: Post }) {
       {/* Body */}
       <p className='mt-3 whitespace-pre-wrap wrap-break-word text-slate-700'>{post.body}</p>
 
+      {/* Post image (optional) */}
+      {post.image && (
+        <img
+          src={post.image}
+          alt='Post attachment'
+          loading='lazy'
+          className='mt-3 max-h-120 w-full rounded-xl object-cover'
+        />
+      )}
+
       {/* Actions */}
       <footer className='mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-sm text-slate-500'>
         <span className='flex items-center gap-2'>

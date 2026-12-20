@@ -12,6 +12,7 @@ export interface PostUser {
 export interface Post {
   _id: string;
   body: string;
+  image?: string;
   privacy: string;
   user: PostUser;
   createdAt: string;

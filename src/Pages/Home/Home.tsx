@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import RightSidebar from "./Components/RightSidebar.tsx";
-import PostCard from "./Components/postCard.tsx";
+import PostCard from "./Components/PostCard.tsx";
 import CreatePost from "./Components/CreatePost.tsx";
 import { getPosts } from "../../api/posts";
 import type { Post } from "../../types/post";
@@ -18,18 +18,19 @@ function Home() {
   useEffect(() => {
     let ignore = false;
 
-    getPosts(page)
-      .then((res) => {
-        if (ignore) return;
-        setPosts((prev) => (page === 1 ? res.data.posts : [...prev, ...res.data.posts]));
-        setTotalPages(res.meta.pagination.numberOfPages);
-      })
-      .catch(() => {
-        if (!ignore) setError("Could not load posts");
-      })
-      .finally(() => {
-        if (!ignore) setIsLoading(false);
-      });
+        getPosts(page)
+          .then((res) => {
+            if (ignore) return;
+            console.log(JSON.stringify(res.data.posts[0], null, 2)); // TEMP: remove after
+            setPosts((prev) => (page === 1 ? res.data.posts : [...prev, ...res.data.posts]));
+            setTotalPages(res.meta.pagination.numberOfPages);
+          })
+          .catch(() => {
+            if (!ignore) setError("Could not load posts");
+          })
+          .finally(() => {
+            if (!ignore) setIsLoading(false);
+          });
 
     // Ignore the response if the component re-ran before it came back
     return () => {
