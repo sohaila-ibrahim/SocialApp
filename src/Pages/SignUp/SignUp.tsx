@@ -72,6 +72,7 @@ function SignUp({ onSuccess }: { onSuccess: () => void }) {
           <FiUser className='text-slate-400' />
           <input
             id='fullName'
+            autoComplete='name'
             type='text'
             placeholder='Full name'
             className='w-full bg-transparent outline-none'
@@ -87,6 +88,7 @@ function SignUp({ onSuccess }: { onSuccess: () => void }) {
           <FiAtSign className='text-slate-400' />
           <input
             id='userName'
+            autoComplete='username'
             type='text'
             placeholder='Username (optional)'
             className='w-full bg-transparent outline-none'
@@ -101,6 +103,7 @@ function SignUp({ onSuccess }: { onSuccess: () => void }) {
           <FiMail className='text-slate-400' />
           <input
             id='email'
+            autoComplete='email'
             type='email'
             placeholder='Email address'
             className='w-full bg-transparent outline-none'
@@ -145,6 +148,7 @@ function SignUp({ onSuccess }: { onSuccess: () => void }) {
           <FiKey className='text-slate-400' />
           <input
             id='password'
+            autoComplete='new-password'
             type='password'
             placeholder='Password'
             className='w-full bg-transparent outline-none'
@@ -160,6 +164,7 @@ function SignUp({ onSuccess }: { onSuccess: () => void }) {
           <FiKey className='text-slate-400' />
           <input
             id='rePassword'
+            autoComplete='new-password'
             type='password'
             placeholder='Confirm password'
             className='w-full bg-transparent outline-none'

@@ -84,6 +84,7 @@ function Login() {
           <FiUser className='text-slate-400' />
           <input
             id='identifier'
+            autoComplete='username'
             type='text'
             placeholder='Email or username'
             className='w-full bg-transparent outline-none'
@@ -100,6 +101,7 @@ function Login() {
           <FiKey className='text-slate-400' />
           <input
             id='loginPassword'
+            autoComplete='current-password'
             type='password'
             placeholder='Password'
             className='w-full bg-transparent outline-none'
