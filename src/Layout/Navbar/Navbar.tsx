@@ -2,13 +2,22 @@
 import { useState } from "react";
 import { FaHome, FaUser, FaBell, FaSignOutAlt } from "react-icons/fa";
 import { FiMenu, FiX } from "react-icons/fi";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom"; // CHANGED: added useNavigate
+import { clearToken } from "../../api/token"; 
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate(); 
 
   // Temporary notification count
   const notificationCount = 3;
+
+  // real logout (clear the token, then go to /auth)
+  const handleLogout = () => {
+    clearToken();
+    setIsMenuOpen(false);
+    navigate("/auth", { replace: true });
+  };
 
   return (
     <nav className='sticky top-0 z-50 border-b border-gray-200 bg-[#FAF9F6]/95 backdrop-blur-md'>
@@ -58,12 +67,13 @@ const Navbar = () => {
           </NavLink>
 
           {/* Logout */}
-          <NavLink
-            to='/auth'
+          {/* CHANGED: button instead of NavLink */}
+          <button
+            onClick={handleLogout}
             className='ml-2 flex items-center gap-2 rounded-xl bg-[#70263F] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#5c1f34]'>
             <FaSignOutAlt />
             Logout
-          </NavLink>
+          </button>
         </div>
 
         {/* Mobile Button */}
@@ -83,8 +93,6 @@ const Navbar = () => {
               Home
             </NavLink>
 
-            {/* Mobile Notifications */}
-
             <NavLink
               to='/profile'
               className='flex items-center gap-3 rounded-xl px-4 py-3 text-gray-600 hover:bg-[#70263F]/10'>
@@ -92,6 +100,7 @@ const Navbar = () => {
               Profile
             </NavLink>
 
+            {/* Mobile Notifications */}
             <NavLink
               to='/notification'
               className='flex items-center justify-between rounded-xl px-4 py-3 text-gray-600 hover:bg-[#70263F]/10'>
@@ -107,10 +116,13 @@ const Navbar = () => {
               )}
             </NavLink>
 
-            <NavLink to='/auth' className='mt-2 flex items-center gap-3 rounded-xl bg-[#70263F] px-4 py-3 text-white'>
+            {/*  button instead of NavLink */}
+            <button
+              onClick={handleLogout}
+              className='mt-2 flex items-center gap-3 rounded-xl bg-[#70263F] px-4 py-3 text-white'>
               <FaSignOutAlt />
               Logout
-            </NavLink>
+            </button>
           </div>
         </div>
       )}
